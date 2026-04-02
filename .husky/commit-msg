@@ -1,0 +1,14 @@
+#!/bin/sh
+
+ALLOWED_TYPES="feat|fix|chore|style|docs|test|refactor|perf|ci|build|revert"
+
+COMMIT_MSG_FILE=$1
+COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
+
+PATTERN="^(${ALLOWED_TYPES}): .{1,50}$"
+
+if ! echo "$COMMIT_MSG" | grep -qE "$PATTERN"; then
+    echo "invalid commit message format"
+    echo "use: <type>: <description>"
+    exit 1
+fi
